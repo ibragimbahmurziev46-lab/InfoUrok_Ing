@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Final, get_args
 
-from app.schemas.types import GradeSlug, MaterialTypeSlug, SubjectSlug
+from app.schemas.types import GradeSlug, MaterialTypeSlug, SubjectSlug 
 
 GRADE_LABELS: Final[dict[str, str]] = {
     "preschool": "Дошкольники",

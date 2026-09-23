@@ -2,7 +2,7 @@
 
 Файлы создаются программно, поэтому в репозиторий не попадают бинарные артефакты,
 а демонстрационные материалы получают реальные файлы: PDF, DOCX, XLSX, PPTX,
-PNG, GIF, WAV, ZIP, TXT/CSV.
+PNG, WAV, ZIP, TXT/CSV.
 
 Видео сгенерировать без внешнего кодека нельзя, поэтому для видео создаётся
 небольшой файл-заглушка, а инструментарий seed подхватывает настоящий .mp4
@@ -103,22 +103,22 @@ def write_png_file(path: Path, width: int = 320, height: int = 200) -> int:
     return path.stat().st_size
 
 
-def write_gif_file(path: Path) -> int:
-    """Минимальный корректный GIF (1x1, палитра из двух цветов)."""
-    data = (
-        b"GIF89a"
-        + struct.pack("<HH", 1, 1)
-        + bytes([0x80, 0x00, 0x00])  # глобальная палитра, 2 цвета
-        + bytes([0x4A, 0x4F, 0xD2])  # цвет 1 — акцентный
-        + bytes([0xFF, 0xFF, 0xFF])  # цвет 2 — белый
-        + b"\x2C"
-        + struct.pack("<HHHH", 0, 0, 1, 1)
-        + bytes([0x00])
-        + bytes([0x02, 0x02, 0x44, 0x01, 0x00])  # LZW-данные
-        + b"\x3B"
-    )
-    path.write_bytes(data)
-    return path.stat().st_size
+# def write_gif_file(path: Path) -> int:
+#     """Минимальный корректный GIF (1x1, палитра из двух цветов)."""
+#     data = (
+#         b"GIF89a"
+#         + struct.pack("<HH", 1, 1)
+#         + bytes([0x80, 0x00, 0x00])  # глобальная палитра, 2 цвета
+#         + bytes([0x4A, 0x4F, 0xD2])  # цвет 1 — акцентный
+#         + bytes([0xFF, 0xFF, 0xFF])  # цвет 2 — белый
+#         + b"\x2C"
+#         + struct.pack("<HHHH", 0, 0, 1, 1)
+#         + bytes([0x00])
+#         + bytes([0x02, 0x02, 0x44, 0x01, 0x00])  # LZW-данные
+#         + b"\x3B"
+#     )
+#     path.write_bytes(data)
+#     return path.stat().st_size
 
 
 def write_wav_file(path: Path, seconds: float = 1.0, frequency: int = 440) -> int:

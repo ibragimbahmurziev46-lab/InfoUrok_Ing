@@ -20,9 +20,12 @@ class MaterialOut(BaseModel):
     id: int
     title: str
     description: str
-    type: MaterialTypeSlug
-    subject: SubjectSlug
-    grade: GradeSlug
+    # Ответы терпимы к значениям прежнего каталога: после сокращения справочников
+    # старые записи в базе не должны приводить к ошибке 500. Строгая проверка
+    # значений осталась во входных схемах (MaterialCreate / MaterialUpdate).
+    type: str
+    subject: str
+    grade: str
     author_id: int
     author: AuthorOut
     created_at: datetime

@@ -28,7 +28,7 @@ export function MaterialFormPage() {
     description: '',
     subject: 'math',
     grade: '5',
-    type: 'presentation',
+    type: 'Lesson_plans',
   })
   const [files, setFiles] = useState<File[]>([])
   const [uploadProgress, setUploadProgress] = useState<number | null>(null)

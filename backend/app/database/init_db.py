@@ -124,7 +124,7 @@ BUILDERS: dict[str, Callable[[Path, str], int]] = {
     "xlsx": _build_xlsx,
     "pptx": _build_pptx,
     "png": lambda path, _title: demo_files.write_png_file(path),
-    "gif": lambda path, _title: demo_files.write_gif_file(path),
+    # "gif": lambda path, _title: demo_files.write_gif_file(path),  # write_gif_file закомментирован
     "wav": lambda path, _title: demo_files.write_wav_file(path),
     "zip": _build_zip,
     "txt": _build_text,

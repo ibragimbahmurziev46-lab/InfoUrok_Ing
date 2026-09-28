@@ -1,27 +1,29 @@
 import { Search } from 'lucide-react'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { AiAssistant } from '../components/ai/AiAssistant'
+import { FilterBar } from '../components/filters/FilterBar'
 import { Container } from '../components/layout/Container'
 import { MaterialGrid } from '../components/materials/MaterialGrid'
 import { Button } from '../components/ui/Button'
-import { buttonClasses } from '../components/ui/buttonClasses'
 import { Input } from '../components/ui/Input'
 import { APP_DESCRIPTION, APP_TAGLINE } from '../config/app'
-import { usePopularMaterials } from '../hooks/useMaterials'
+import { useFilters } from '../hooks/useFilters'
+import { useMaterials } from '../hooks/useMaterials'
 
-/** Главная страница: Hero (раздел 5 ТЗ), популярные материалы и блок ИИ (раздел 13 ТЗ) */
+/** Главная страница: Hero (раздел 5 ТЗ), фильтры и материалы (разделы 6-11 ТЗ), блок ИИ (раздел 13 ТЗ) */
 export function HomePage() {
   const navigate = useNavigate()
   const [query, setQuery] = useState('')
-  const { data, loading, error, reload } = usePopularMaterials(6)
+  const { filters, activeCount, applyGroup, resetAll } = useFilters()
+  const { data, loading, error, reload } = useMaterials(filters)
   const materials = data ?? []
 
   const submitSearch = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const trimmed = query.trim()
-    navigate(trimmed ? `/materials?q=${encodeURIComponent(trimmed)}` : '/materials')
+    navigate(trimmed ? `/?q=${encodeURIComponent(trimmed)}` : '/')
   }
 
   return (
@@ -60,16 +62,21 @@ export function HomePage() {
       </section>
 
       <Container className="py-12">
-        <div className="flex flex-wrap items-end justify-between gap-3">
+        {/* Фильтры перенесены со страницы «Материалы» (разделы 6-9 ТЗ) */}
+        <FilterBar
+          grades={filters.grades}
+          types={filters.types}
+          subjects={filters.subjects}
+          onApplyGroup={applyGroup}
+        />
+
+        <div className="mt-6 flex flex-wrap items-end justify-between gap-3">
           <div>
             <h2 className="text-xl font-semibold tracking-tight text-ink">
               Популярные материалы
             </h2>
             <p className="mt-1 text-sm text-ink-muted">Подборка по количеству просмотров</p>
           </div>
-          <Link to="/materials" className={buttonClasses('outline', 'sm')}>
-            Все материалы
-          </Link>
         </div>
 
         <div className="mt-6">
@@ -78,8 +85,19 @@ export function HomePage() {
             loading={loading}
             error={error}
             onRetry={reload}
-            emptyTitle="Материалов пока нет"
-            emptyDescription="Как только материалы появятся, они отобразятся здесь."
+            emptyTitle={activeCount > 0 ? 'Ничего не найдено' : 'Материалов пока нет'}
+            emptyDescription={
+              activeCount > 0
+                ? 'Попробуйте изменить условия поиска или выбрать другие фильтры.'
+                : 'Как только материалы появятся, они отобразятся здесь.'
+            }
+            emptyAction={
+              activeCount > 0 ? (
+                <Button variant="outline" onClick={resetAll}>
+                  Сбросить фильтры
+                </Button>
+              ) : null
+            }
           />
         </div>
       </Container>

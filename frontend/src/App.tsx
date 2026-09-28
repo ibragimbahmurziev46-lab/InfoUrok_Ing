@@ -13,7 +13,6 @@ import { LoginPage } from './pages/LoginPage'
 import { MaterialEditPage } from './pages/MaterialEditPage'
 import { MaterialFormPage } from './pages/MaterialFormPage'
 import { MaterialPage } from './pages/MaterialPage'
-import { MaterialsPage } from './pages/MaterialsPage'
 import { MyMaterialsPage } from './pages/MyMaterialsPage'
 import { ProfileEditPage } from './pages/ProfileEditPage'
 import { ProfilePage } from './pages/ProfilePage'
@@ -43,7 +42,6 @@ export default function App() {
     <Routes>
       <Route element={<MainLayout />}>
         <Route index element={<HomePage />} />
-        <Route path="materials" element={<MaterialsPage />} />
         <Route path="materials/:id" element={<MaterialPage />} />
         <Route path="ai" element={<AiAssistantPage />} />
         <Route path="login" element={<LoginPage />} />

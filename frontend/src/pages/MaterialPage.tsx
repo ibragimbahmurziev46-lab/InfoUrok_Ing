@@ -100,7 +100,7 @@ export function MaterialPage() {
           onRetry={reload}
         />
         <div className="mt-6 flex justify-center">
-          <Link to="/materials" className={buttonClasses('outline', 'md')}>
+          <Link to="/" className={buttonClasses('outline', 'md')}>
             Вернуться к списку материалов
           </Link>
         </div>
@@ -115,7 +115,7 @@ export function MaterialPage() {
   return (
     <Container className="py-8">
       <Link
-        to="/materials"
+        to="/"
         className="inline-flex items-center gap-2 text-sm font-medium text-ink-soft transition hover:text-brand-700"
       >
         <ArrowLeft className="size-4" aria-hidden="true" />

@@ -22,7 +22,7 @@ export interface FiltersController {
 
 /**
  * Состояние фильтров хранится в URL (раздел 6-10 ТЗ):
- * `/materials?q=дроби&grade=5&grade=6&type=presentation`.
+ * `/?q=дроби&grade=5&grade=6&type=presentation`.
  * Так работают ссылки, кнопка «назад» и перезагрузка страницы.
  */
 export function useFilters(): FiltersController {

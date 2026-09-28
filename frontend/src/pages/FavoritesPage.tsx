@@ -39,7 +39,7 @@ export function FavoritesPage() {
         emptyTitle="В избранном пока пусто"
         emptyDescription="Отмечайте материалы сердечком, чтобы вернуться к ним позже."
         emptyAction={
-          <Link to="/materials" className={buttonClasses('outline', 'md')}>
+          <Link to="/" className={buttonClasses('outline', 'md')}>
             <Heart className="size-4" aria-hidden="true" />
             Найти материалы
           </Link>

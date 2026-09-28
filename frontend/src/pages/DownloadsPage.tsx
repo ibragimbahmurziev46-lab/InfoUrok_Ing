@@ -48,7 +48,7 @@ export function DownloadsPage() {
           description="Скачайте файл материала — запись появится в этой истории."
           icon={Download}
           action={
-            <Link to="/materials" className={buttonClasses('outline', 'md')}>
+            <Link to="/" className={buttonClasses('outline', 'md')}>
               Перейти к материалам
             </Link>
           }

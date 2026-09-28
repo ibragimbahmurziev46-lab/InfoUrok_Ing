@@ -16,9 +16,6 @@ export function Footer() {
               {link.label}
             </Link>
           ))}
-          <Link to="/materials" className="transition hover:text-brand-700">
-            Все материалы
-          </Link>
         </nav>
       </Container>
     </footer>

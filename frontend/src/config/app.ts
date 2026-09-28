@@ -10,7 +10,6 @@ export const APP_DESCRIPTION =
 
 /** Навигация в шапке */
 export const NAV_LINKS = [
-  { to: '/materials', label: 'Материалы' },
   { to: '/ai', label: 'AI Assistant' },
 ] as const
 

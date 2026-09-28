@@ -25,7 +25,7 @@ export function Header() {
   const submitSearch = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const value = String(new FormData(event.currentTarget).get('q') ?? '').trim()
-    navigate(value ? `/materials?q=${encodeURIComponent(value)}` : '/materials')
+    navigate(value ? `/?q=${encodeURIComponent(value)}` : '/')
     setMobileOpen(false)
   }
 

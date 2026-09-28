@@ -45,7 +45,7 @@ export function ViewedPage() {
           description="Откройте любой материал из каталога — он появится здесь."
           icon={CircleCheck}
           action={
-            <Link to="/materials" className={buttonClasses('outline', 'md')}>
+            <Link to="/" className={buttonClasses('outline', 'md')}>
               Перейти к материалам
             </Link>
           }
